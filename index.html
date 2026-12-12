@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>南恩通訊處（TN826）展業費查詢系統</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>南恩通訊處（TN826）展業費查詢系統</h1>
+    <div class="meta"><span class="pill">資料基準日 <b id="asof">115/12/08</b></span><span class="pill gold">版本 <b id="ver">115/12/13</b></span></div>
+  </div>
+  <nav class="wrap tabs" role="tablist">
+    <button class="tab on" data-tab="overview" role="tab">總覽</button>
+    <button class="tab" data-tab="ledger" role="tab">115年收支明細</button>
+    <button class="tab" data-tab="months" role="tab">月度核撥額度</button>
+    <button class="tab" data-tab="rules" role="tab">制度公式與更新說明</button>
+  </nav>
+</header>
+<main class="wrap">
+<noscript><p class="note">此頁需要啟用 JavaScript 才能查詢。</p></noscript>
+
+<section id="overview" class="panel on">
+  <div class="cards" id="kpis"></div>
+  <div class="grid2">
+    <div class="box"><h2>115年 收入構成</h2><div id="chartIn"></div></div>
+    <div class="box"><h2>115年 支出分類佔比</h2><div id="chartOut"></div></div>
+  </div>
+  <div class="box"><h2>月度核撥額度趨勢（114/06～115/11）</h2>
+    <div class="legend"><span><i class="sw navy"></i>通訊處展業費</span><span><i class="sw gold"></i>分處專案</span></div>
+    <div id="chartTrend" class="scrollx"></div>
+    <p class="hint">缺 114/05 通知單；圖中數字為各月核撥合計（元）。</p>
+  </div>
+</section>
+
+<section id="ledger" class="panel">
+  <div class="box">
+    <div class="filters">
+      <input id="q" type="search" placeholder="搜尋日期、說明、單號、傳票、類別、人名…" aria-label="關鍵字搜尋">
+      <select id="fStatus" aria-label="收支狀態"><option value="">收支狀態：全部</option><option>收入</option><option>支出</option><option>簽核完成</option></select>
+      <select id="fCat" aria-label="類別"><option value="">類別：全部</option></select>
+      <select id="fMonth" aria-label="月份"><option value="">月份：全部</option></select>
+      <select id="fSort" aria-label="排序"><option value="date-1">排序：日期 新→舊</option><option value="date1">日期 舊→新</option><option value="amount-1">金額 大→小</option><option value="amount1">金額 小→大</option></select>
+      <button id="reset" class="btn ghost">清除條件</button>
+      <button id="exportL" class="btn">匯出 CSV</button>
+    </div>
+    <div class="sub" id="subtotal"></div>
+    <div class="scrollx">
+    <table id="tblL">
+      <thead><tr>
+        <th class="sortable" data-sort="date">日期 <span class="arr"></span></th>
+        <th>狀態</th><th>類別</th><th>表單編號</th><th>摘要／說明</th><th>傳票號碼</th>
+        <th class="sortable num" data-sort="amount">金額 <span class="arr"></span></th>
+      </tr></thead>
+      <tbody></tbody>
+      <tfoot></tfoot>
+    </table>
+    </div>
+    <p class="hint">小計依目前篩選結果計算：收入／支出僅計「會計核准」；「簽核完成」尚未入帳，另列。</p>
+  </div>
+</section>
+
+<section id="months" class="panel">
+  <div class="box">
+    <div class="filters">
+      <select id="mYear" aria-label="年份"><option value="">年份：全部</option><option value="114">114 年</option><option value="115">115 年</option></select>
+      <button id="exportM" class="btn">匯出 CSV</button>
+    </div>
+    <div class="scrollx">
+    <table id="tblM">
+      <thead><tr><th>月份</th><th class="num">上月核實 FYC</th><th class="num">4% 核撥</th><th class="num">實動人力</th><th class="num">人力補助</th><th class="num">負項扣款</th><th class="num">通訊處展業費</th><th class="num">分處專案</th><th class="num">月合計</th></tr></thead>
+      <tbody></tbody><tfoot></tfoot>
+    </table>
+    </div>
+    <div class="notes">
+      <p>• 缺 <b>114/05</b> 通知單，故月表自 114/06 起共 18 個月。</p>
+      <p>• 114 年在 e請款 TN826 系統為 0：TN826 於 115/10 由「南鑫一」升格為「南恩通訊處」，114 年度額度不在現行 TN826 帳上。</p>
+      <p>• 人力補助＝實動人力 × 500；4% 核撥＝上月核實 FYC × 4%（通知單按元捨去）；通訊處展業費＝4% 核撥 + 人力補助 − 負項扣款。</p>
+      <p>• 分處專案每月 10,000，需檢具單據向普通會計部核銷。</p>
+    </div>
+  </div>
+</section>
+
+<section id="rules" class="panel">
+  <div class="box">
+    <h2>展業費核撥公式</h2>
+    <div class="formula">通訊處展業費 ＝ 上月核實 FYC × 4% ＋ 實動人力 × 500 − 負項扣款</div>
+    <ul>
+      <li><b>分處專案展業費</b>：每月 10,000，需檢具單據向普通會計部核銷。</li>
+      <li><b>每月核撥合計</b> ＝ 通訊處展業費 ＋ 分處專案展業費。</li>
+      <li><b>可用餘額</b> ＝ 會計核准淨額 ＋ 簽核完成（尚未入帳）金額。</li>
+    </ul>
+    <h2>資料來源與對帳</h2>
+    <ul>
+      <li>115 年收支明細：e請款「限額作業 → 限額查詢作業」，限額對象 TN826 南恩通訊處、事項＝全部（會計核准＋簽核完成）。</li>
+      <li>月度核撥：每月「展業費核撥額度通知單」（114/06～115/11）。</li>
+      <li>類別分法：正數含「限額核撥」→ 限額核撥，其餘正數 → 獎勵；負數含「展業費」→ 月展業費請領，含「預支款」→ 預支款，其餘 → 分攤與其他。</li>
+    </ul>
+    <div id="checks"></div>
+    <h2>更新機制</h2>
+    <ul>
+      <li>每月 <b>1 號</b>與 <b>15 號</b>上午 9:00，例行任務自動登入行動辦公室抓取最新 e請款明細，重建資料並更新本站。</li>
+      <li>頁首「資料基準日」為最新一次抓取的日期；「版本」為本站最後更新日（民國年）。</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="wrap foot">資料僅供內部查閱，金額單位：新台幣元。本頁已設定不被搜尋引擎收錄。</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
